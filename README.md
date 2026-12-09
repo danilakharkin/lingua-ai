@@ -1,4 +1,4 @@
-# LINGUA AI — Offline AI Translator
+# LINGUA AI - Offline AI Translator
 
 Native offline Android translator optimized for 6 GB RAM devices.
 
