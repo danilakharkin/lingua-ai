@@ -1,0 +1,40 @@
+# Gradle & Build
+.gradle/
+build/
+app/build/
+captures/
+*.ap_
+*.apk
+*.aab
+*.dex
+
+# Local / IDE
+local.properties
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/caches/
+.idea/assetWizardSettings.xml
+.idea/navEditor.xml
+.idea/compiler.xml
+.idea/.name
+*.iml
+.DS_Store
+Thumbs.db
+
+# Keystores & Secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Large ML weights (downloaded at runtime)
+*.onnx
+*.tflite
+*.task
+*.model
+*.ort
+*.zip
+# Local IDE, backups & test model packages
+.idea/
+backup_model_registry_*/
+model-packages/
+model-packages-tokenizer-test/

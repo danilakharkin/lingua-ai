@@ -1,0 +1,5 @@
+-keep class ai.onnxruntime.** { *; }
+-keep class org.vosk.** { *; }
+-keep class com.sun.jna.** { *; }
+-keep class org.tensorflow.lite.** { *; }
+-keep class com.google.mediapipe.** { *; }
