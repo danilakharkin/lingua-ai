@@ -60,11 +60,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lingua.ai.domain.SupportedLanguage
 import com.lingua.ai.ml.OfflineTtsEngine
 import com.lingua.ai.ui.viewmodel.LanguageOption
+import com.lingua.ai.ui.localization.LocalAppStrings
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun TextTranslateScreen(viewModel: LinguaViewModel) {
+    val strings = LocalAppStrings.current
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -115,7 +117,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                             }
                         }
                     ) {
-                        Text("Установить")
+                        Text(strings.installBtn)
                     }
                 }
             }
@@ -128,7 +130,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp),
-                label = { Text("Введите текст (${sourceLanguage.nativeName})") },
+                label = { Text(String.format(strings.enterTextFormat, sourceLanguage.nativeName)) },
                 trailingIcon = {
                     if (uiState.inputText.isNotEmpty()) {
                         IconButton(onClick = { viewModel.updateInputText("") }) {
@@ -154,7 +156,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text("Перевести")
+                    Text(strings.translateBtn)
                 }
             }
 
@@ -184,7 +186,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Перевод (${uiState.inferenceTimeMs} мс)",
+                                text = String.format(strings.translationMsFormat, uiState.inferenceTimeMs),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -221,7 +223,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
 
                         if (uiState.wordBreakdown.isNotEmpty()) {
                             Text(
-                                text = "Нажмите на слово для пословного разбора:",
+                                text = strings.tapWordBreakdown,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -254,7 +256,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Пословный разбор",
+                    text = strings.wordBreakdownTitle,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -283,7 +285,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                     ) {
                         Icon(Icons.Default.VolumeUp, contentDescription = null)
                         Spacer(Modifier.size(6.dp))
-                        Text("Озвучить 1.0x")
+                        Text(strings.speakNormalBtn)
                     }
                     OutlinedButton(
                         onClick = {
@@ -296,7 +298,7 @@ fun TextTranslateScreen(viewModel: LinguaViewModel) {
                     ) {
                         Icon(Icons.Default.SlowMotionVideo, contentDescription = null)
                         Spacer(Modifier.size(6.dp))
-                        Text("Медленно 0.65x")
+                        Text(strings.speakSlowBtn)
                     }
                 }
                 Spacer(Modifier.height(16.dp))

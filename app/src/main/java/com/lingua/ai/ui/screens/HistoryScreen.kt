@@ -35,10 +35,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.lingua.ai.ui.localization.LocalAppStrings
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 
 @Composable
 fun HistoryScreen(viewModel: LinguaViewModel) {
+    val strings = LocalAppStrings.current
     val query by viewModel.historyQuery.collectAsStateWithLifecycle()
     val recent by viewModel.recentHistory.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
@@ -58,7 +60,7 @@ fun HistoryScreen(viewModel: LinguaViewModel) {
             onValueChange = viewModel::updateHistoryQuery,
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            placeholder = { Text("Поиск по истории (до 100 записей)") },
+            placeholder = { Text(strings.searchHistoryHint) },
             singleLine = true
         )
 
@@ -71,16 +73,16 @@ fun HistoryScreen(viewModel: LinguaViewModel) {
                 FilterChip(
                     selected = !showOnlyFavorites,
                     onClick = { showOnlyFavorites = false },
-                    label = { Text("Все (${recent.size})") }
+                    label = { Text(String.format(strings.allHistoryFormat, recent.size)) }
                 )
                 FilterChip(
                     selected = showOnlyFavorites,
                     onClick = { showOnlyFavorites = true },
-                    label = { Text("Избранное (${favorites.size})") }
+                    label = { Text(String.format(strings.favoritesFormat, favorites.size)) }
                 )
             }
             TextButton(onClick = viewModel::clearNonFavoriteHistory) {
-                Text("Очистить")
+                Text(strings.clearBtn)
             }
         }
 

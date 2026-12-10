@@ -19,14 +19,29 @@ class LinguaTypeConverters {
     @TypeConverter
     fun toModelType(value: String): ModelType =
         runCatching { ModelType.valueOf(value) }.getOrDefault(ModelType.NMT_ONNX)
+
+    @TypeConverter
+    fun fromDifficultyLevel(value: DifficultyLevel): String = value.name
+
+    @TypeConverter
+    fun toDifficultyLevel(value: String): DifficultyLevel =
+        runCatching { DifficultyLevel.valueOf(value) }.getOrDefault(DifficultyLevel.A1)
 }
 
 @Database(
-    entities = [TranslationEntity::class, ModelEntity::class],
-    version = 1,
+    entities = [
+        TranslationEntity::class,
+        ModelEntity::class,
+        PersonalWordEntity::class,
+        LessonProgressEntity::class,
+        DailyQuestEntity::class,
+        AchievementEntity::class
+    ],
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(LinguaTypeConverters::class)
 abstract class LinguaDatabase : RoomDatabase() {
     abstract fun linguaDao(): LinguaDao
+    abstract fun learningDao(): LearningDao
 }

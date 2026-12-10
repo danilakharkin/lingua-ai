@@ -25,7 +25,8 @@ data class AppSettings(
     val ttsSpeed: Float = 1.0f,
     val isDarkTheme: Boolean = true,
     val autoSpeakVoice: Boolean = true,
-    val saveHistory: Boolean = true
+    val saveHistory: Boolean = true,
+    val uiLanguage: String = "ru"
 )
 
 @Singleton
@@ -39,6 +40,7 @@ class SettingsDataStore @Inject constructor(
         val DARK_THEME = booleanPreferencesKey("dark_theme")
         val AUTO_SPEAK_VOICE = booleanPreferencesKey("auto_speak_voice")
         val SAVE_HISTORY = booleanPreferencesKey("save_history")
+        val UI_LANGUAGE = stringPreferencesKey("ui_language")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data
@@ -56,7 +58,8 @@ class SettingsDataStore @Inject constructor(
                 ttsSpeed = prefs[Keys.TTS_SPEED] ?: 1.0f,
                 isDarkTheme = prefs[Keys.DARK_THEME] ?: true,
                 autoSpeakVoice = prefs[Keys.AUTO_SPEAK_VOICE] ?: true,
-                saveHistory = prefs[Keys.SAVE_HISTORY] ?: true
+                saveHistory = prefs[Keys.SAVE_HISTORY] ?: true,
+                uiLanguage = prefs[Keys.UI_LANGUAGE] ?: "ru"
             )
         }
 
@@ -88,6 +91,10 @@ class SettingsDataStore @Inject constructor(
 
     suspend fun setAutoSpeakVoice(enabled: Boolean) {
         context.dataStore.edit { it[Keys.AUTO_SPEAK_VOICE] = enabled }
+    }
+
+    suspend fun setUiLanguage(langCode: String) {
+        context.dataStore.edit { it[Keys.UI_LANGUAGE] = langCode }
     }
 
     suspend fun setSaveHistory(enabled: Boolean) {

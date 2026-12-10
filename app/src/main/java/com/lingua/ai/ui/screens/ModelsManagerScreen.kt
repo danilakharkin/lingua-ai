@@ -29,10 +29,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.lingua.ai.ui.localization.LocalAppStrings
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 
 @Composable
 fun ModelsManagerScreen(viewModel: LinguaViewModel) {
+    val strings = LocalAppStrings.current
     val models by viewModel.models.collectAsStateWithLifecycle()
     val memory by viewModel.memoryState.collectAsStateWithLifecycle()
     val diskUsageMb by viewModel.modelsDiskUsageMb.collectAsStateWithLifecycle()
@@ -58,35 +60,35 @@ fun ModelsManagerScreen(viewModel: LinguaViewModel) {
                     ) {
                         Icon(Icons.Default.Memory, contentDescription = null)
                         Text(
-                            text = "Контроль ОЗУ (профиль 6 ГБ)",
+                            text = strings.ramControlTitle,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Text(
-                        text = "Доступно: ${memory.availableRamMb} МБ из ${memory.totalRamMb} МБ • Статус: ${memory.pressure.name}",
+                        text = String.format(strings.ramDetailsFormat, memory.availableRamMb, memory.totalRamMb, memory.pressure.name),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "Heap приложения: ${memory.appHeapUsedMb} / ${memory.appHeapMaxMb} МБ",
+                        text = String.format(strings.heapDetailsFormat, memory.appHeapUsedMb, memory.appHeapMaxMb),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
                         text = "Активные ML-движки: ${
-                            if (memory.loadedEngines.isEmpty()) "нет (выгружены)" else memory.loadedEngines.joinToString(", ")
+                            if (memory.loadedEngines.isEmpty()) strings.enginesNone else memory.loadedEngines.joinToString(", ")
                         }",
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "Занято на диске моделями: $diskUsageMb МБ",
+                        text = String.format(strings.diskUsageFormat, diskUsageMb),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = viewModel::scanLocalModels) {
-                            Text("Найти локальные")
+                            Text(strings.scanLocalBtn)
                         }
                         OutlinedButton(onClick = viewModel::clearDownloadCache) {
-                            Text("Очистить кэш")
+                            Text(strings.clearCacheBtn)
                         }
                     }
                 }
@@ -152,7 +154,7 @@ fun ModelsManagerScreen(viewModel: LinguaViewModel) {
                             modifier = Modifier.fillMaxWidth()
                         )
                         Text(
-                            text = "Загрузка: ${model.downloadProgress}%",
+                            text = String.format(strings.downloadProgressFormat, model.downloadProgress),
                             style = MaterialTheme.typography.labelSmall
                         )
                     }

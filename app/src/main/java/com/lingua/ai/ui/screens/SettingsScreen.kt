@@ -2,10 +2,14 @@ package com.lingua.ai.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -18,20 +22,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lingua.ai.ml.OfflineTtsEngine
+import com.lingua.ai.ui.localization.LocalAppStrings
+import com.lingua.ai.ui.localization.SupportedUiLanguages
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(viewModel: LinguaViewModel) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val strings = LocalAppStrings.current
 
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Языки по умолчанию",
+            text = strings.uiLanguageLabel,
+            style = MaterialTheme.typography.titleMedium
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SupportedUiLanguages.forEach { lang ->
+                FilterChip(
+                    selected = settings.uiLanguage == lang.code,
+                    onClick = { viewModel.setUiLanguage(lang.code) },
+                    label = { Text(lang.nativeName) }
+                )
+            }
+        }
+
+        HorizontalDivider()
+
+        Text(
+            text = strings.defaultLanguagesTitle,
             style = MaterialTheme.typography.titleMedium
         )
         LanguagePairSelectorRow(
@@ -46,39 +71,39 @@ fun SettingsScreen(viewModel: LinguaViewModel) {
         HorizontalDivider()
 
         Text(
-            text = "Скорость синтеза речи (TTS)",
+            text = strings.ttsSpeedTitle,
             style = MaterialTheme.typography.titleMedium
         )
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             FilterChip(
                 selected = settings.ttsSpeed >= 0.9f,
                 onClick = { viewModel.setTtsSpeed(OfflineTtsEngine.SPEED_NORMAL) },
-                label = { Text("Обычная (1.0x)") }
+                label = { Text(strings.ttsNormalChip) }
             )
             FilterChip(
                 selected = settings.ttsSpeed < 0.9f,
                 onClick = { viewModel.setTtsSpeed(OfflineTtsEngine.SPEED_SLOW) },
-                label = { Text("Медленная (0.65x)") }
+                label = { Text(strings.ttsSlowChip) }
             )
         }
 
         HorizontalDivider()
 
         SettingSwitchRow(
-            title = "Тёмная тема",
-            subtitle = "Снижает нагрузку на экран и батарею",
+            title = strings.darkThemeTitle,
+            subtitle = strings.darkThemeSubtitle,
             checked = settings.isDarkTheme,
             onCheckedChange = viewModel::setDarkTheme
         )
         SettingSwitchRow(
-            title = "Автоозвучка в голосовом диалоге",
-            subtitle = "Автоматически произносить перевод после паузы VAD",
+            title = strings.autoSpeakTitle,
+            subtitle = strings.autoSpeakSubtitle,
             checked = settings.autoSpeakVoice,
             onCheckedChange = viewModel::setAutoSpeakVoice
         )
         SettingSwitchRow(
-            title = "Сохранять историю переводов",
-            subtitle = "Локальная база Room (последние 100 записей)",
+            title = strings.saveHistoryTitle,
+            subtitle = strings.saveHistorySubtitle,
             checked = settings.saveHistory,
             onCheckedChange = viewModel::setSaveHistory
         )

@@ -46,10 +46,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lingua.ai.ml.OfflineTtsEngine
+import com.lingua.ai.ui.localization.LocalAppStrings
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 
 @Composable
 fun VoiceTranslateScreen(viewModel: LinguaViewModel) {
+    val strings = LocalAppStrings.current
     val context = LocalContext.current
     val view = LocalView.current
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -105,7 +107,7 @@ fun VoiceTranslateScreen(viewModel: LinguaViewModel) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = if (speechState.isListening) "Слушаю..." else "Нажмите для голосового диалога",
+                    text = if (speechState.isListening) strings.listeningNow else strings.tapToSpeakDialog,
                     style = MaterialTheme.typography.titleMedium
                 )
                 if (speechState.isListening) {
@@ -157,7 +159,7 @@ fun VoiceTranslateScreen(viewModel: LinguaViewModel) {
                             if (speechState.isListening && uiState.activeVoiceSpeaker == VoiceSpeaker.ME) Icons.Default.Stop else Icons.Default.Mic,
                             contentDescription = null
                         )
-                        Text(" Я ($meLabel)")
+                        Text(String.format(strings.speakerMeFormat, meLabel))
                     }
 
                     FilledTonalButton(
@@ -176,7 +178,7 @@ fun VoiceTranslateScreen(viewModel: LinguaViewModel) {
                             if (speechState.isListening && uiState.activeVoiceSpeaker == VoiceSpeaker.PARTNER) Icons.Default.Stop else Icons.Default.Mic,
                             contentDescription = null
                         )
-                        Text(" Собеседник ($partnerLabel)")
+                        Text(String.format(strings.speakerPartnerFormat, partnerLabel))
                     }
                 }
             }
@@ -189,7 +191,7 @@ fun VoiceTranslateScreen(viewModel: LinguaViewModel) {
             items(uiState.voiceTurns, key = { it.id }) { turn ->
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(12.dp)) {
-                        val who = if (turn.speaker == VoiceSpeaker.ME) "Вы" else "Собеседник"
+                        val who = if (turn.speaker == VoiceSpeaker.ME) strings.whoMe else strings.whoPartner
                         Text(
                             text = "$who (${turn.sourceLang.uppercase()}): ${turn.sourceText}",
                             style = MaterialTheme.typography.bodyMedium

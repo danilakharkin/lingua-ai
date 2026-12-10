@@ -579,6 +579,10 @@ class LinguaViewModel @Inject constructor(
         viewModelScope.launch { settingsDataStore.setTtsSpeed(speed) }
     }
 
+    fun setUiLanguage(langCode: String) {
+        viewModelScope.launch { settingsDataStore.setUiLanguage(langCode) }
+    }
+
     fun setDarkTheme(enabled: Boolean) {
         viewModelScope.launch { settingsDataStore.setDarkTheme(enabled) }
     }

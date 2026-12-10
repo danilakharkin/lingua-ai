@@ -70,6 +70,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lingua.ai.ml.AppMode
+import com.lingua.ai.ui.localization.LocalAppStrings
 import com.lingua.ai.ui.viewmodel.LinguaViewModel
 import java.util.concurrent.Executors
 
@@ -92,6 +93,7 @@ fun CameraScreen(
     viewModel: LinguaViewModel,
     onNavigateToText: () -> Unit = {}
 ) {
+    val strings = LocalAppStrings.current
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -169,7 +171,7 @@ fun CameraScreen(
         if (!hasCameraPermission) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Button(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }) {
-                    Text("Разрешить доступ к камере")
+                    Text(strings.grantCameraBtn)
                 }
             }
             return
@@ -330,7 +332,7 @@ fun CameraScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = uiState.ocrDetectedText.ifBlank { "Наведите камеру на текст..." },
+                            text = uiState.ocrDetectedText.ifBlank { strings.cameraHintOcr },
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = 3
                         )
@@ -361,7 +363,7 @@ fun CameraScreen(
                                 enabled = uiState.ocrDetectedText.isNotBlank()
                             ) {
                                 Icon(Icons.Default.Translate, contentDescription = null)
-                                Text(" Перевести")
+                                Text(" " + strings.translateBtn)
                             }
                             IconButton(
                                 onClick = {
@@ -387,7 +389,7 @@ fun CameraScreen(
                         }
                         if (aslFrame.detectedSymbol.isNotBlank()) {
                             Text(
-                                text = "Жест: ${aslFrame.detectedSymbol} (${(aslFrame.confidence * 100).toInt()}%)",
+                                text = String.format(strings.gestureFormat, aslFrame.detectedSymbol, (aslFrame.confidence * 100).toInt()),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -407,7 +409,7 @@ fun CameraScreen(
                             }
                         }
                         Text(
-                            text = uiState.aslAccumulatedText.ifBlank { "Покажите жест ASL в кадр..." },
+                            text = uiState.aslAccumulatedText.ifBlank { strings.cameraHintAsl },
                             style = MaterialTheme.typography.titleMedium
                         )
                         if (uiState.aslTranslatedText.isNotBlank()) {
@@ -434,7 +436,7 @@ fun CameraScreen(
                                 },
                                 enabled = uiState.aslAccumulatedText.isNotBlank()
                             ) {
-                                Text("Перевести")
+                                Text(strings.translateBtn)
                             }
                             IconButton(
                                 onClick = {
@@ -490,7 +492,7 @@ fun CameraScreen(
             ) {
                 item {
                     Text(
-                        text = "Шпаргалка жестов ASL (A–Z)",
+                        text = strings.aslCheatsheetTitle,
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
